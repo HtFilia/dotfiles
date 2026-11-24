@@ -37,3 +37,4 @@ workstation, Debian 13 server); the source root is `home/`
 | 2026-11-18 | Every managed config has a machine-local override. Tools that read a second file do so themselves; for the others, chezmoi merges `<name>.local.<ext>` into the managed file at apply time, so a change to that file needs `chezmoi apply`. | Any setting must be overridable on the machine being installed. |
 | 2026-11-18 | VS Code: the dotfiles' keys win over the UI on apply, other keys written by the UI stay; `settings.local.json` and `keybindings.local.json` override the dotfiles. | Overrides belong in the local file; the UI must not silently lose them. |
 | 2026-11-18 | fastfetch: `config.local.jsonc` replaces the module list and the logo as a whole. | Both are machine-specific. |
+| 2026-11-24 | The zsh git aliases (`gs`, `ga`, `gc`, `gco`…) are back, on every machine; `gs` shadows Ghostscript. | The author uses them daily; their removal on 2026-11-15 was a mistake. |

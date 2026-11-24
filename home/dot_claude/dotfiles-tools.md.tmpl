@@ -182,6 +182,14 @@ original command.
 | `df`, `du`, `free` | human-readable sizes |
 | `open` | `xdg-open` |
 | `helpme` | `tldr` |
+| `g`, `gs`, `ga`, `gaa` | `git`; `status -sb` (shadows Ghostscript: `command gs`); `add`; `add --all` |
+| `gc`, `gcm`, `gca` | `git commit`; `commit -m`; `commit --amend` |
+| `gco`, `gcb`, `gb` | `git checkout`; `checkout -b`; `branch` |
+| `gp`, `gpl`, `gf`, `gfa` | `git push`; `pull`; `fetch`; `fetch --all --prune` |
+| `gl`, `gll`, `gd`, `gds` | `git log --oneline --graph --decorate` (`--all` for `gll`); `diff`; `diff --staged` |
+| `gst`, `gstp`, `gstl` | `git stash`; `stash pop`; `stash list` |
+| `grb`, `grbi`, `gcp` | `git rebase`; `rebase -i`; `cherry-pick` |
+| `grs`, `grss`, `grt` | `git restore`; `restore --staged`; `rev-parse --show-toplevel` |
 | `lg`, `ai`, `air` | LazyGit; Claude; Claude resuming a session |
 | `uvr`, `uvs`, `uva`, `uvp`, `pyi`, `pyls` | `uv run`, `sync`, `add`, `pip`, `pip install`, `pip list` |
 | `sc`, `scu`, `jcf`, `jcu`, `jcb` | `systemctl`, `systemctl --user`, `journalctl -fu`, `-u`, `-b` |

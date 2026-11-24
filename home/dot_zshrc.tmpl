@@ -173,6 +173,17 @@ if [[ -n "${KITTY_WINDOW_ID:-}" && -z "${TMUX:-}" ]] && command -v kitten &>/dev
 fi
 {{- end }}
 
+# Git shortcuts; gs shadows Ghostscript, run `command gs` for it.
+alias g='git' gs='git status -sb' ga='git add' gaa='git add --all'
+alias gc='git commit' gcm='git commit -m' gca='git commit --amend'
+alias gco='git checkout' gcb='git checkout -b' gb='git branch'
+alias gp='git push' gpl='git pull' gl='git log --oneline --graph --decorate'
+alias gll='git log --oneline --graph --decorate --all' gd='git diff'
+alias gds='git diff --staged' gst='git stash' gstp='git stash pop'
+alias gstl='git stash list' gf='git fetch' gfa='git fetch --all --prune'
+alias grb='git rebase' grbi='git rebase -i' gcp='git cherry-pick'
+alias grs='git restore' grss='git restore --staged' grt='git rev-parse --show-toplevel'
+
 alias ..='cd ..' ...='cd ../..' ....='cd ../../..' -- -='cd -'
 alias mkd='mkdir -p' df='df -h' du='du -h'
 alias reload='exec zsh' zshconfig='$EDITOR ~/.zshrc'
