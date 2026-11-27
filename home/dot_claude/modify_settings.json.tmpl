@@ -13,6 +13,9 @@ const managedTexts = [
 {{- if eq .profile "workstation" }}
   {{ includeTemplate "claude/hooks-desktop.json" . | toJson }},
 {{- end }}
+{{- if eq .context "perso" }}
+  {{ includeTemplate "claude/plugins.json" . | toJson }},
+{{- end }}
 ];
 {{ includeTemplate "claude/merge.js" . }}
 NODE

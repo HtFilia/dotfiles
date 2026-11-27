@@ -1,0 +1,16 @@
+{
+  "name": "pyrefly-lsp",
+  "version": "1.0.0",
+  "author": { "name": "dotfiles" },
+  "description": "Python diagnostics and navigation from Pyrefly, the type checker the dotfiles install (the official plugin runs Pyright).",
+  "lspServers": {
+    "pyrefly": {
+      "command": "pyrefly",
+      "args": ["lsp"],
+      "extensionToLanguage": {
+        ".py": "python",
+        ".pyi": "python"
+      }
+    }
+  }
+}

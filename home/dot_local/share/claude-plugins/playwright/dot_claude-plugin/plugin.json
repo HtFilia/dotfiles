@@ -1,0 +1,15 @@
+{
+  "name": "playwright",
+  "version": "0.0.85",
+  "author": { "name": "dotfiles" },
+  "description": "Playwright's MCP server, pinned to @playwright/mcp 0.0.85 (the official plugin runs @latest), in headless Chromium with a throwaway profile.",
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y", "@playwright/mcp@0.0.85", "--headless", "--browser", "chromium", "--isolated",
+        "--output-dir", "${XDG_RUNTIME_DIR:-/tmp}/playwright-mcp"
+      ]
+    }
+  }
+}

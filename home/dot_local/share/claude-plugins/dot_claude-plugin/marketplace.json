@@ -1,0 +1,19 @@
+{
+  "name": "dotfiles",
+  "owner": { "name": "dotfiles" },
+  "metadata": {
+    "description": "Claude Code plugins the dotfiles pin: Pyrefly's language server and Playwright's MCP server."
+  },
+  "plugins": [
+    {
+      "name": "pyrefly-lsp",
+      "source": "./pyrefly-lsp",
+      "description": "Python diagnostics and navigation from Pyrefly, the type checker the dotfiles install."
+    },
+    {
+      "name": "playwright",
+      "source": "./playwright",
+      "description": "Playwright's MCP server, pinned, in headless Chromium with a throwaway profile."
+    }
+  ]
+}

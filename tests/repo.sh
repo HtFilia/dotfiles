@@ -61,6 +61,13 @@ bash tests/claude-hooks.sh
 step "Claude Code's status line"
 bash tests/claude-statusline.sh
 
+step "Claude Code plugin manifests are JSON"
+for manifest in home/dot_local/share/claude-plugins/dot_claude-plugin/marketplace.json \
+  home/dot_local/share/claude-plugins/*/dot_claude-plugin/plugin.json; do
+  jq empty "$manifest"
+done
+echo 'ok - every plugin manifest parses'
+
 step 'Local override files cannot be committed'
 for path in home/dot_zshrc.local home/dot_zshrc.settings home/private_dot_ssh/private_config.local \
   home/dot_claude/settings.machine.json \

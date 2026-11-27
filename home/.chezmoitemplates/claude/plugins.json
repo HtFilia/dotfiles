@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "dotfiles": {
+      "source": { "source": "directory", "path": "{{ .chezmoi.homeDir }}/.local/share/claude-plugins" }
+    }
+  },
+  "enabledPlugins": {
+    "pyrefly-lsp@dotfiles": true,
+    "playwright@dotfiles": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "context7@claude-plugins-official": true
+  }
+}

@@ -61,4 +61,6 @@
 .claude/rules/**
 .claude/skills
 .claude/skills/**
+.local/share/claude-plugins
+.local/share/claude-plugins/**
 {{- end }}
