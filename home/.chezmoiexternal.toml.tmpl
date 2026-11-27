@@ -52,7 +52,7 @@
 {{- end }}
 {{- if or (eq $osid "debian") (eq $osid "fedora") }}
 
-# actionlint is packaged in neither Fedora 44 nor Debian 13.
+# actionlint is packaged in neither Fedora 45 nor Debian 13.
 [".local/bin/actionlint"]
     type = "archive-file"
     url = "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz"
@@ -62,7 +62,7 @@
 {{- end }}
 {{- if eq $osid "fedora" }}
 
-# yazi, its ya helper and their zsh completions; Fedora 44 does not package it.
+# yazi, its ya helper and their zsh completions; Fedora 45 does not package it.
 [".local/bin/yazi"]
     type = "archive-file"
     url = "https://github.com/sxyazi/yazi/releases/download/v26.9.1/yazi-x86_64-unknown-linux-musl.zip"
@@ -89,7 +89,7 @@
     path = "yazi-x86_64-unknown-linux-musl/completions/_ya"
     checksum.sha256 = "9b9c39decccf8cb0ff53a7d637d38f8a79d93bbd0099f4ea9c619ef6bb392f5d"
 
-# gping, ping drawn as a graph; Fedora 44 does not package it.
+# gping, ping drawn as a graph; Fedora 45 does not package it.
 [".local/bin/gping"]
     type = "archive-file"
     url = "https://github.com/orf/gping/releases/download/gping-v1.21.0/gping-Linux-musl-x86_64.tar.gz"

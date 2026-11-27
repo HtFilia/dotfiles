@@ -25,7 +25,7 @@ done
 scenario="${1:-}"
 case "$scenario" in
   fedora-perso)
-    base=registry.fedoraproject.org/fedora:44 os=fedora
+    base=registry.fedoraproject.org/fedora:45 os=fedora
     answers=(--promptChoice 'profile=workstation,context=perso' --promptBool gaming=true)
     ;;
   debian-travail)

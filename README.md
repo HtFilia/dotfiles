@@ -12,7 +12,7 @@ the few pinned binaries a platform lacks.
 
 | Machine | OS | Profile | Context | Package sources |
 |---|---|---|---|---|
-| Personal workstation (development, games) | Fedora 44+, KDE Plasma | `workstation` | `perso`, gaming | dnf, COPR, Microsoft (VS Code), pinned GitHub releases |
+| Personal workstation (development, games) | Fedora 45+, KDE Plasma | `workstation` | `perso`, gaming | dnf, COPR, Microsoft (VS Code), pinned GitHub releases |
 | Work workstation | Debian 13 | `workstation` | `travail` | Official apt repositories, pinned GitHub releases |
 | VPS | Debian 13, no desktop | `server` | `perso` | Official apt repositories, pinned GitHub releases |
 
