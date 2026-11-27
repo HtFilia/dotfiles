@@ -8,7 +8,7 @@ Nothing is piped from `curl` into a shell.
 
 | Machine | Sources |
 |---|---|
-| Fedora | Fedora repositories (including navi, difftastic and procs); COPR `atim/starship`, `atim/lazygit`, `errornointernet/klassy` and `peterwu/rendezvous` (Bibata cursors); Microsoft's VS Code repository |
+| Fedora | Fedora repositories (including navi and difftastic); COPR `atim/starship`, `atim/lazygit`, `errornointernet/klassy` and `peterwu/rendezvous` (Bibata cursors); Microsoft's VS Code repository |
 | Debian 13 | Official Debian repositories only: no added source, key or backports suite |
 
 The Fedora package script downloads Microsoft's signing key, checks it
@@ -30,7 +30,7 @@ cannot compute these checksums. To upgrade one:
 1. Download the new archive into an empty directory and run `sha256sum` on it.
 2. Compare the result with the project's published checksums: chezmoi's
    `checksums.txt`, uv's `.sha256` file, yq's `checksums` file, actionlint's
-   `checksums.txt`. Neovim, yazi and gping publish the digest in their GitHub
+   `checksums.txt`. Neovim, yazi, gping, procs, tealdeer and shfmt publish the digest in their GitHub
    release metadata (`gh release view TAG --json assets`). fzf-tab's source
    archive has no published digest: check the tag's commit on GitHub.
 3. Change the version in the URL and the checksum together. For chezmoi, also

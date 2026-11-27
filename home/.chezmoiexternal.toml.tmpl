@@ -97,6 +97,32 @@
     executable = true
     checksum.sha256 = "cea59e22f6faf941f054cf0925433a2e3e4e6c42dc5c778b0265279a5056aeec"
 
+# procs, tealdeer and shfmt left the Fedora repositories with Fedora 45.
+# Only tealdeer ships a zsh completion; procs and shfmt have none to fetch.
+[".local/bin/procs"]
+    type = "archive-file"
+    url = "https://github.com/dalance/procs/releases/download/v0.14.12/procs-v0.14.12-x86_64-linux.zip"
+    path = "procs"
+    executable = true
+    checksum.sha256 = "81964faf9d5cd0e9f399d5d0954fb6fe4d4d9f7d3cbec4507633df5a45b11713"
+
+[".local/bin/tldr"]
+    type = "file"
+    url = "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/tealdeer-linux-x86_64-musl"
+    executable = true
+    checksum.sha256 = "5a9c3f0691b9cf375ee5c99de802885f3d50498cf686a539e2ddda028eb6b4f6"
+
+[".local/share/zsh/site-functions/_tldr"]
+    type = "file"
+    url = "https://github.com/tealdeer-rs/tealdeer/releases/download/v1.9.1/completions_zsh"
+    checksum.sha256 = "3ece1ec1b2ac801f38e403c2587c65935131549546ec229292b49de8cd35cb7c"
+
+[".local/bin/shfmt"]
+    type = "file"
+    url = "https://github.com/mvdan/sh/releases/download/v3.14.1/shfmt_v3.14.1_linux_amd64"
+    executable = true
+    checksum.sha256 = "76e77641faa025814b77f153b29796b8e6fa2fca03e0c76a691608b86c7ea7bf"
+
 # fzf-tab, a zsh plugin that no repository packages.
 [".local/share/zsh/plugins/fzf-tab"]
     type = "archive"

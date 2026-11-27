@@ -37,7 +37,6 @@ packages:
       - just
       - htop
       - gh
-      - tealdeer
       - fastfetch
       - hyperfine
       - du-dust
@@ -50,7 +49,6 @@ packages:
       - podman
       - podman-compose
       - ShellCheck
-      - shfmt
       - gitleaks
       - wl-clipboard
       # yazi itself is pinned in .chezmoiexternal; these give it PDF and
@@ -59,7 +57,6 @@ packages:
       - ffmpegthumbnailer
       - navi
       - difftastic
-      - procs
       # Builds the Treesitter parsers listed under `editor` below.
       - tree-sitter-cli
       # From Microsoft's repository, which the Fedora script configures.
