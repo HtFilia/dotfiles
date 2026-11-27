@@ -1,0 +1,21 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(docker *)",
+            "command": "$HOME/.claude/hooks/docker-hint.sh"
+          },
+          {
+            "type": "command",
+            "if": "Bash(docker-compose *)",
+            "command": "$HOME/.claude/hooks/docker-hint.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

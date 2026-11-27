@@ -39,7 +39,6 @@
       "Bash(git * --ext-diff*)",
       "Bash(journalctl *--vacuum*)",
       "Bash(journalctl *--rotate*)",
-      "Bash(git push *)",
       "Bash(rm -rf *)"
     ],
     "deny": [

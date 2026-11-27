@@ -165,6 +165,14 @@ not this file.
   the machine file's lists are added to the dotfiles' lists. Put a lasting
   setting in one of those two, not in `settings.json`: a rule added there to a
   list the dotfiles set is dropped on the next apply.
+- Claude Code hooks (`~/.claude/hooks/`): `git-gate.py` blocks a `git commit`
+  when gitleaks finds a secret in the uncommitted changes or the repository's
+  `just check` fails, and asks before a push outside `~/.claude/push-allowed`,
+  to a fork, a force-push of the default branch, or a merge into it whose
+  branch CI has not passed. A blocked commit says why: fix that, don't work
+  around it.
+{{- if $fedora }} `docker-hint.sh` blocks `docker` (rootless Podman only).{{ end }}
+{{- if $workstation }} `notify.sh` sends desktop notifications.{{ end }}
 {{- if eq .context "perso" }}
 - The language rules in `~/.claude/rules/` and the skills `plan-milestones`
   and `new-project` come from the dotfiles' `home/dot_claude/`; edit them

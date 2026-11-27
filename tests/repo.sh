@@ -15,9 +15,11 @@ step 'Secret scan of the whole history'
 gitleaks git --redact --no-banner
 
 step 'Repository scripts'
-shellcheck scripts/*.sh scripts/boot-art/*.sh tests/*.sh home/run_*.sh .githooks/*
+shellcheck scripts/*.sh scripts/boot-art/*.sh tests/*.sh home/run_*.sh .githooks/* home/dot_claude/hooks/*.sh
 # Formatting follows .editorconfig (two spaces, indented case branches).
-shfmt -d scripts tests .githooks
+shfmt -d scripts tests .githooks home/dot_claude/hooks
+# Syntax only: py_compile would leave a __pycache__ that chezmoi deploys.
+python3 -I -c 'import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]' home/dot_claude/hooks/*.py
 
 step 'Templates rendered for each machine'
 machines=(
@@ -51,6 +53,9 @@ bash tests/local-merge.sh
 
 step 'Claude Code settings keep what Claude Code wrote and the machine file'
 bash tests/claude-merge.sh
+
+step 'Claude Code hooks: git gate, Docker hint, notifications'
+bash tests/claude-hooks.sh
 
 step 'Local override files cannot be committed'
 for path in home/dot_zshrc.local home/dot_zshrc.settings home/private_dot_ssh/private_config.local \

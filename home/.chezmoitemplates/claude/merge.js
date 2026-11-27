@@ -1,6 +1,7 @@
 // chezmoi passes the deployed ~/.claude/settings.json on stdin and writes
-// what this prints. `managedText` (the dotfiles' settings) is defined by the
-// modify_ script that includes this file.
+// what this prints. `managedTexts` (the dotfiles' settings: the base, then the
+// hooks this machine gets) is defined by the modify_ script that includes
+// this file; their lists are joined.
 //
 // Claude Code writes this file itself (/model, /effort, /config, plugins), so
 // for each key: ~/.claude/settings.machine.json wins over the dotfiles, which
@@ -53,8 +54,21 @@ function merge(current, managed, machine) {
   return winner;
 }
 
+/** Join two of the dotfiles' fragments: objects merge, lists are joined. */
+function combine(first, second) {
+  if (isObject(first) && isObject(second)) {
+    const joined = { ...first };
+    for (const [key, value] of Object.entries(second)) joined[key] = combine(first[key], value);
+    return joined;
+  }
+  if (Array.isArray(first) && Array.isArray(second)) return union(first, second);
+  return second === undefined ? first : second;
+}
+
 const machinePath = path.join(process.env.HOME, ".claude", "settings.machine.json");
-const managed = parse(managedText, "dotfiles settings");
+const managed = managedTexts
+  .map((text, index) => parse(text, `dotfiles settings fragment ${index + 1}`))
+  .reduce(combine, {});
 const current = parse(fs.readFileSync(0, "utf8"), "settings.json");
 const machine = fs.existsSync(machinePath)
   ? parse(fs.readFileSync(machinePath, "utf8"), machinePath)

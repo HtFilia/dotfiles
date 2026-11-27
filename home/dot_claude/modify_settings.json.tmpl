@@ -4,7 +4,16 @@
 # wrapper: chezmoi names the script settings.json, which node would load as JSON.
 script=$(
   cat <<'NODE'
-const managedText = {{ includeTemplate "claude/settings.json" . | toJson }};
+const managedTexts = [
+  {{ includeTemplate "claude/settings.json" . | toJson }},
+  {{ includeTemplate "claude/hooks-git.json" . | toJson }},
+{{- if eq (includeTemplate "osid" .) "fedora" }}
+  {{ includeTemplate "claude/hooks-podman.json" . | toJson }},
+{{- end }}
+{{- if eq .profile "workstation" }}
+  {{ includeTemplate "claude/hooks-desktop.json" . | toJson }},
+{{- end }}
+];
 {{ includeTemplate "claude/merge.js" . }}
 NODE
 )
