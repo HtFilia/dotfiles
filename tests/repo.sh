@@ -15,9 +15,10 @@ step 'Secret scan of the whole history'
 gitleaks git --redact --no-banner
 
 step 'Repository scripts'
-shellcheck scripts/*.sh scripts/boot-art/*.sh tests/*.sh home/run_*.sh .githooks/* home/dot_claude/hooks/*.sh
+shellcheck scripts/*.sh scripts/boot-art/*.sh tests/*.sh home/run_*.sh .githooks/* home/dot_claude/hooks/*.sh \
+  home/dot_claude/executable_statusline.sh
 # Formatting follows .editorconfig (two spaces, indented case branches).
-shfmt -d scripts tests .githooks home/dot_claude/hooks
+shfmt -d scripts tests .githooks home/dot_claude/hooks home/dot_claude/executable_statusline.sh
 # Syntax only: py_compile would leave a __pycache__ that chezmoi deploys.
 python3 -I -c 'import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]' home/dot_claude/hooks/*.py
 
@@ -56,6 +57,9 @@ bash tests/claude-merge.sh
 
 step 'Claude Code hooks: git gate, Docker hint, notifications'
 bash tests/claude-hooks.sh
+
+step "Claude Code's status line"
+bash tests/claude-statusline.sh
 
 step 'Local override files cannot be committed'
 for path in home/dot_zshrc.local home/dot_zshrc.settings home/private_dot_ssh/private_config.local \
@@ -110,7 +114,8 @@ palette="$({
 tints=('#2F3A32' '#3D5040' '#45302E' '#5E3B39' '#2E2322' '#4A3534')
 strangers="$(grep -noiE '#[0-9a-f]{6}' home/dot_tmux.conf home/.chezmoitemplates/managed/starship.toml \
   home/.chezmoitemplates/managed/yazi-theme.toml home/dot_zshrc.tmpl home/dot_config/git/config \
-  home/.chezmoitemplates/managed/fastfetch.jsonc home/dot_config/kitty/ssh-remote.conf |
+  home/.chezmoitemplates/managed/fastfetch.jsonc home/dot_config/kitty/ssh-remote.conf \
+  home/dot_claude/executable_statusline.sh |
   tr 'a-f' 'A-F' | grep -vF -f <(printf '%s\n' "$palette" "${tints[@]}") || true)"
 if [[ -n "$strangers" ]]; then
   printf 'not in the palette:\n%s\n' "$strangers"

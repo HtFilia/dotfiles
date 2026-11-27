@@ -62,6 +62,15 @@ framebuffer.
 Neovim draws its colours with `mini.base16` from the sixteen base16 slots in
 `lua/dusk_palette.lua`, so the editor matches the terminal around it.
 
+## Claude Code status line
+
+`~/.claude/statusline.sh` draws one line under Claude Code's input box, in the
+separators and colours of the Starship prompt: the model in lavender, a
+five-cell effort meter (one cell per level, low to max, warming from teal to
+red) with the level beside it, the session name (the project folder, dimmed,
+until the session has one) and the session cost, Claude Code's estimate at API
+prices. `tests/claude-statusline.sh` checks the text it prints.
+
 ## Fonts
 
 Fira Code is the font everywhere. Nerd Font symbols come from the font bundled
