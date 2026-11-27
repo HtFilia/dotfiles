@@ -6,8 +6,8 @@
         "hooks": [
           {
             "type": "command",
-            "if": "Bash(git *)",
             "command": "$HOME/.claude/hooks/git-gate.py",
+            "if": "Bash(git *)",
             "timeout": 300,
             "statusMessage": "Git gate"
           }

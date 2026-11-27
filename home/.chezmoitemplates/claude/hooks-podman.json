@@ -6,13 +6,13 @@
         "hooks": [
           {
             "type": "command",
-            "if": "Bash(docker *)",
-            "command": "$HOME/.claude/hooks/docker-hint.sh"
+            "command": "$HOME/.claude/hooks/docker-hint.sh",
+            "if": "Bash(docker *)"
           },
           {
             "type": "command",
-            "if": "Bash(docker-compose *)",
-            "command": "$HOME/.claude/hooks/docker-hint.sh"
+            "command": "$HOME/.claude/hooks/docker-hint.sh",
+            "if": "Bash(docker-compose *)"
           }
         ]
       }

@@ -1,0 +1,18 @@
+{{- if eq .context "perso" -}}
+#!/usr/bin/env bash
+# Install the Claude Code plugins the settings enable (claude/plugins.json):
+# Claude Code enables them from settings.json but does not install them by
+# itself. Runs again when the plugin list or the dotfiles' own plugins change;
+# skipped where Claude Code is not installed. No sudo.
+# plugins.json {{ includeTemplate "claude/plugins.json" . | sha256sum }}
+# playwright {{ include "dot_local/share/claude-plugins/playwright/dot_claude-plugin/plugin.json" | sha256sum }}
+# pyrefly-lsp {{ include "dot_local/share/claude-plugins/pyrefly-lsp/dot_claude-plugin/plugin.json" | sha256sum }}
+set -euo pipefail
+command -v claude >/dev/null 2>&1 || exit 0
+claude plugin marketplace add "$HOME/.local/share/claude-plugins" >/dev/null 2>&1 ||
+  claude plugin marketplace update dotfiles >/dev/null
+for plugin in{{ range $name, $enabled := (includeTemplate "claude/plugins.json" . | fromJson).enabledPlugins }}{{ if $enabled }} {{ $name }}{{ end }}{{ end }}; do
+  claude plugin install "$plugin" --scope user >/dev/null || echo "Claude Code plugin not installed: $plugin" >&2
+  if [[ "$plugin" == *@dotfiles ]]; then claude plugin update "$plugin" >/dev/null 2>&1 || true; fi
+done
+{{ end -}}
