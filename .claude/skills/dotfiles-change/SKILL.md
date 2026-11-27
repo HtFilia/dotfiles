@@ -60,8 +60,9 @@ Run the container test for every machine the change touches.
 
 - Branch per change, Conventional Commits (`feat:`, `fix:`, `docs:`,
   `test:`, …).
-- Only when the user asks: merge into `main`, push, then watch CI with
-  `gh run watch`; every scenario must pass.
+- Push the branch and watch CI with `gh run watch`; once every scenario
+  passes, merge into `main`, push, and watch CI on `main` (the author's
+  standing rule, no need to ask).
 - Then `chezmoi apply` on the current machine (it rewrites files in `~`
   without backups, so show `chezmoi diff` first) and `scripts/verify.sh`.
   Package changes need sudo: the user runs the apply when the package script

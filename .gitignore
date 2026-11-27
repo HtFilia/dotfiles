@@ -16,6 +16,7 @@
 *.local
 *.local.*
 *zshrc.settings
+settings.machine.json
 kitty.d/
 **/nvim/lua/config/local.lua
 **/nvim/lua/plugins/local.lua

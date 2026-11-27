@@ -48,3 +48,17 @@
 .local/share/boot-theme
 .local/share/boot-theme/**
 {{- end }}
+{{- /* A machine may link its own Claude Code instructions in place of the
+       starter file; chezmoi leaves the link alone. */}}
+{{- $claudeMd := lstat (joinPath .chezmoi.homeDir ".claude/CLAUDE.md") }}
+{{- if and $claudeMd (eq $claudeMd.type "symlink") }}
+.claude/CLAUDE.md
+{{- end }}
+{{- /* The author's coding rules and workflow skills stay off the work
+       machine, whose repositories follow the employer's conventions. */}}
+{{- if ne .context "perso" }}
+.claude/rules
+.claude/rules/**
+.claude/skills
+.claude/skills/**
+{{- end }}

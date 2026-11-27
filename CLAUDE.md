@@ -14,8 +14,10 @@ workstation, Debian 13 server); the source root is `home/`
   `[ ] { } | \ ~` (see Decisions).
 - Content in English; Conventional Commits (`feat:`, `fix:`, `docs:`,
   `test:`, `refactor:`, `chore:`).
-- Default branch `main`. Merge, push and `chezmoi apply` only when the user
-  asks. Every CI job must pass.
+- Default branch `main`. Once every CI job passes on a branch, merge it into
+  `main`, push, watch CI again, then `chezmoi apply` after `chezmoi diff`
+  (the author's standing rule); an apply that runs the package script needs
+  sudo and stays the author's.
 
 ## Decisions
 
@@ -38,3 +40,7 @@ workstation, Debian 13 server); the source root is `home/`
 | 2026-11-18 | VS Code: the dotfiles' keys win over the UI on apply, other keys written by the UI stay; `settings.local.json` and `keybindings.local.json` override the dotfiles. | Overrides belong in the local file; the UI must not silently lose them. |
 | 2026-11-18 | fastfetch: `config.local.jsonc` replaces the module list and the logo as a whole. | Both are machine-specific. |
 | 2026-11-24 | The zsh git aliases (`gs`, `ga`, `gc`, `gco`…) are back, on every machine; `gs` shadows Ghostscript. | The author uses them daily; their removal on 2026-11-15 was a mistake. |
+| 2026-11-27 | Claude Code's generic setup lives here (`home/dot_claude/`): settings merged three ways (`~/.claude/settings.machine.json` > dotfiles > what Claude Code wrote; machine lists added to the dotfiles' lists), the language rules and the `plan-milestones` and `new-project` skills. Anything naming a machine stays in the machine file or a linked `~/.claude/CLAUDE.md`. | Make the setup reproducible without publishing host names; Claude Code rewrites its settings file, so a plain managed file would lose its writes. |
+| 2026-11-27 | Rules and skills are deployed on the `perso` context only. | Work repositories follow the employer's conventions. |
+| 2026-11-27 | The read-only allowlist names narrow command forms; exec- or write-capable flags (`rg --pre`, `git --output`, `--ext-diff`, `journalctl --vacuum`) ask. | Allow rules skip auto mode's review, so they must never cover a command that runs or writes something. |
+| 2026-11-27 | Merging into `main` after green CI, and the apply after it, no longer wait for the author to ask. | The author's standing rule for their own repositories. |

@@ -45,11 +45,13 @@ There are three ways a local file takes effect:
 | tealdeer | `~/.config/tealdeer/config.local.toml` | Merged on apply |
 | fastfetch | `~/.config/fastfetch/config.local.jsonc`: its `logo` and `modules` replace the managed ones as a whole; on Debian, where no fastfetch config is managed, it becomes the config | Merged on apply |
 | VS Code | `~/.config/Code/User/settings.local.json`, `keybindings.local.json` | Merged on apply; keys and keybindings added in VS Code's UI stay |
+| Claude Code | `~/.claude/settings.machine.json` (Claude Code owns `settings.local.json`); `~/.claude/CLAUDE.md` is the machine's own file and may be a link | Merged on apply: its keys win, its lists are added to the dotfiles' lists, and keys Claude Code writes itself stay. A rule added in Claude Code to a list the dotfiles set is dropped on apply: put it in the machine file |
 | htop | `~/.config/htop/htoprc` itself | The machine's own file: deployed once |
 | User folders | `~/.config/user-dirs.dirs`, `~/.config/user-dirs.conf` | None: the `~/files` layout is the same on every workstation |
 
 `tests/overrides.sh` checks the rows on every test machine, and
-`tests/local-merge.sh` checks each merged config.
+`tests/local-merge.sh` checks each merged config (`tests/vscode-merge.sh` and
+`tests/claude-merge.sh` the two JSON merges).
 
 ## Examples
 

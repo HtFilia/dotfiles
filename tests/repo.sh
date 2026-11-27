@@ -49,8 +49,12 @@ bash tests/vscode-merge.sh
 step 'Configs merged with a local file at apply time'
 bash tests/local-merge.sh
 
+step 'Claude Code settings keep what Claude Code wrote and the machine file'
+bash tests/claude-merge.sh
+
 step 'Local override files cannot be committed'
 for path in home/dot_zshrc.local home/dot_zshrc.settings home/private_dot_ssh/private_config.local \
+  home/dot_claude/settings.machine.json \
   home/dot_config/kitty/kitty.d/screen.conf home/dot_config/nvim/lua/config/local.lua \
   home/dot_config/nvim/lua/plugins/local.lua home/dot_config/Code/User/settings.local.json \
   home/dot_config/starship.local.toml home/dot_config/ripgrep/config.local \

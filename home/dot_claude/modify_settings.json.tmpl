@@ -1,0 +1,11 @@
+#!/bin/sh
+# Merges the dotfiles' Claude Code settings with the ones Claude Code wrote
+# itself and ~/.claude/settings.machine.json (see claude/merge.js). A shell
+# wrapper: chezmoi names the script settings.json, which node would load as JSON.
+script=$(
+  cat <<'NODE'
+const managedText = {{ includeTemplate "claude/settings.json" . | toJson }};
+{{ includeTemplate "claude/merge.js" . }}
+NODE
+)
+exec node -e "$script"
