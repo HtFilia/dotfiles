@@ -172,7 +172,7 @@ not this file.
   branch CI has not passed. A blocked commit says why: fix that, don't work
   around it.
 {{- if $fedora }} `docker-hint.sh` blocks `docker` (rootless Podman only).{{ end }}
-{{- if $workstation }} `notify.sh` sends desktop notifications.{{ end }}
+{{- if $workstation }} `notify.sh` sends desktop notifications; Claude Code's own terminal notification is off there, so Kitty does not show a second one.{{ end }}
 {{- if eq .context "perso" }}
 - The language rules in `~/.claude/rules/` and the skills `plan-milestones`
   and `new-project` come from the dotfiles' `home/dot_claude/`; edit them
