@@ -64,12 +64,40 @@ Neovim draws its colours with `mini.base16` from the sixteen base16 slots in
 
 ## Claude Code status line
 
-`~/.claude/statusline.sh` draws one line under Claude Code's input box, in the
-separators and colours of the Starship prompt: the model in lavender, a
+`~/.claude/statusline.sh` draws two lines under Claude Code's input box, in the
+separators and colours of the Starship prompt:
+
+```text
+Fable 5.2 · ▰▰▰▰▰ high  │  status line redesign  │  main ●3 ↑1  │  +412 −87  │  1h12
+ctx ━━━───── 42% · 184k  │  5h ━━────── 31% ↻ 2h10  │  7d ━──── 18%  │  $4.21 · $3.51/h  │  cache 91%
+```
+
+The first line says who is working and where: the model in lavender, a
 five-cell effort meter (one cell per level, low to max, warming from teal to
 red) with the level beside it, the session name (the project folder, dimmed,
-until the session has one) and the session cost, Claude Code's estimate at API
-prices. `tests/claude-statusline.sh` checks the text it prints.
+until the session has one), the Git branch with its changed files and the
+commits ahead and behind, the lines the session added and removed, and how
+long it has run.
+
+The second line says what it costs: the context window (share used before
+auto-compact, and its size in tokens), the 5-hour limit with the time to its
+reset, the weekly limit, the session cost with its average per hour, and the
+share of input tokens read from the prompt cache. The cost is Claude Code's
+estimate at API prices. The limits appear after a session's first reply, and
+only on a subscription.
+
+Context and limits are teal under 50%, sand from 50%, rose from 75% and red
+from 90%. A limit used faster than its window allows turns rose whatever its
+share, and red once it would run out within the hour; the 5-hour one then
+says `full in 43m`. That projection takes the window's average pace so far
+and stays silent under 10% used.
+
+Claude Code gives the pane's width in `COLUMNS`. A line that would not fit
+leaves out its least important segments: duration, then lines, then the
+branch on the first; cache, then the weekly limit, then the cost on the
+second. `refreshInterval` in the settings runs the script every minute, so
+the countdowns move while a session is idle. `tests/claude-statusline.sh`
+checks the text it prints.
 
 ## Fonts
 

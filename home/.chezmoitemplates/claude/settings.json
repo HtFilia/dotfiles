@@ -2,7 +2,8 @@
   "outputStyle": "Concise",
   "statusLine": {
     "type": "command",
-    "command": "$HOME/.claude/statusline.sh"
+    "command": "$HOME/.claude/statusline.sh",
+    "refreshInterval": 60
   },
   "permissions": {
     "allow": [
