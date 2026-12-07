@@ -80,6 +80,27 @@ soft (1080p mode) or very slow (native mode), a long-standing GRUB limitation
 on UEFI, and the native console mode also leaves Plymouth the full 4K
 framebuffer.
 
+## Session splash, lock screen and login screen
+
+The same scene carries on after boot. `scripts/boot-art/build.sh` also writes
+it at rest as one image, `~/.local/share/boot-theme/dusk-ridge.jpg`.
+
+- Session splash: the `dusk-ridge` look-and-feel package
+  (`~/.local/share/plasma/look-and-feel/dusk-ridge`) holds only a splash,
+  the still with the boot splash's progress line.
+- Lock screen: the still as its wallpaper.
+  `run_onchange_after_66-plasma-session-look.sh.tmpl` sets both with
+  `kwriteconfig6`. To go back, choose another splash and lock screen
+  wallpaper in System Settings.
+- Login screen (Plasma Login Manager): it runs as its own user and cannot
+  read the home directory, so this step is manual and needs sudo:
+
+  ```sh
+  sudo install -m 644 ~/.local/share/boot-theme/dusk-ridge.jpg /usr/share/backgrounds/dusk-ridge.jpg
+  printf '[Greeter][Wallpaper][org.kde.image][General]\nImage=file:///usr/share/backgrounds/dusk-ridge.jpg\nPreviewImage=file:///usr/share/backgrounds/dusk-ridge.jpg\n' |
+    sudo tee /etc/plasmalogin.conf.d/10-dusk-ridge.conf
+  ```
+
 ## Neovim
 
 Neovim draws its colours with `mini.base16` from the sixteen base16 slots in

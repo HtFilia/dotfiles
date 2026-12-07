@@ -1,0 +1,22 @@
+{{- if and (eq (includeTemplate "osid" .) "fedora") (eq .profile "workstation") -}}
+#!/usr/bin/env bash
+# Session splash and lock screen in the Dusk Ridge scene, so boot, login and
+# lock look alike. Plasma owns its *rc files, so the settings go through
+# kwriteconfig6. No sudo; the login screen's background needs it and is a
+# manual step (docs/VISUALS.md).
+# Splash.qml: {{ include "dot_local/share/plasma/look-and-feel/dusk-ridge/contents/splash/Splash.qml" | sha256sum }}
+set -euo pipefail
+if ! command -v kwriteconfig6 >/dev/null 2>&1; then
+  echo "Plasma session look: kwriteconfig6 is missing; skipped."
+  exit 0
+fi
+still="file://$HOME/.local/share/boot-theme/dusk-ridge.jpg"
+kwriteconfig6 --file ksplashrc --group KSplash --key Engine KSplashQML
+kwriteconfig6 --file ksplashrc --group KSplash --key Theme dusk-ridge
+kwriteconfig6 --file kscreenlockerrc --group Greeter --key WallpaperPlugin org.kde.image
+for key in Image PreviewImage; do
+  kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image \
+    --group General --key "$key" "$still"
+done
+echo "Plasma session look: Dusk Ridge splash and lock screen set."
+{{ end -}}
