@@ -3,63 +3,63 @@
 # already maps to Dusk.
 
 [mgr]
-cwd            = { fg = "#AE9FDB", bold = true }
-find_keyword   = { fg = "#D9B26F", bold = true, underline = true }
-find_position  = { fg = "#D9A0A0", bold = true }
+cwd            = { fg = "magenta", bold = true }
+find_keyword   = { fg = "yellow", bold = true, underline = true }
+find_position  = { fg = "lightred", bold = true }
 border_symbol  = "│"
-border_style   = { fg = "#3D3936" }
+border_style   = { fg = "darkgray" }
 
 [tabs]
-active   = { fg = "#24211F", bg = "#AE9FDB", bold = true }
-inactive = { fg = "#7C736D", bg = "#1E1B19" }
+active   = { fg = "black", bg = "magenta", bold = true }
+inactive = { fg = "darkgray", bg = "black" }
 
 [mode]
-normal_main = { fg = "#24211F", bg = "#AE9FDB", bold = true }
-normal_alt  = { fg = "#AE9FDB", bg = "#2D2A28" }
-select_main = { fg = "#24211F", bg = "#8FB39A", bold = true }
-select_alt  = { fg = "#8FB39A", bg = "#2D2A28" }
-unset_main  = { fg = "#24211F", bg = "#E08C8C", bold = true }
-unset_alt   = { fg = "#E08C8C", bg = "#2D2A28" }
+normal_main = { fg = "black", bg = "magenta", bold = true }
+normal_alt  = { fg = "magenta", bg = "black" }
+select_main = { fg = "black", bg = "green", bold = true }
+select_alt  = { fg = "green", bg = "black" }
+unset_main  = { fg = "black", bg = "red", bold = true }
+unset_alt   = { fg = "red", bg = "black" }
 
 [indicator]
-parent  = { fg = "#E4DDD6", bg = "#3D3936" }
-current = { fg = "#E4DDD6", bg = "#3D3936", bold = true }
+parent  = { fg = "reset", bg = "black" }
+current = { fg = "reset", bg = "black", bold = true }
 preview = { underline = true }
 
 [status]
-perm_sep   = { fg = "#7C736D" }
-perm_type  = { fg = "#8FB39A" }
-perm_read  = { fg = "#D9B26F" }
-perm_write = { fg = "#E08C8C" }
-perm_exec  = { fg = "#86B8B4" }
-progress_normal = { fg = "#8FB39A", bg = "#2D2A28" }
-progress_error  = { fg = "#D9B26F", bg = "#E08C8C" }
+perm_sep   = { fg = "darkgray" }
+perm_type  = { fg = "green" }
+perm_read  = { fg = "yellow" }
+perm_write = { fg = "red" }
+perm_exec  = { fg = "cyan" }
+progress_normal = { fg = "green", bg = "black" }
+progress_error  = { fg = "yellow", bg = "red" }
 
 [which]
-border = { fg = "#AE9FDB" }
-cand   = { fg = "#86B8B4" }
-rest   = { fg = "#7C736D" }
-desc   = { fg = "#D9A0A0" }
+border = { fg = "magenta" }
+cand   = { fg = "cyan" }
+rest   = { fg = "darkgray" }
+desc   = { fg = "lightred" }
 
 [input]
-border = { fg = "#AE9FDB" }
+border = { fg = "magenta" }
 
 [confirm]
-border = { fg = "#AE9FDB" }
-title  = { fg = "#AE9FDB" }
+border = { fg = "magenta" }
+title  = { fg = "magenta" }
 
 [pick]
-border = { fg = "#AE9FDB" }
-active = { fg = "#D9A0A0", bold = true }
+border = { fg = "magenta" }
+active = { fg = "lightred", bold = true }
 
 [cmp]
-border = { fg = "#AE9FDB" }
+border = { fg = "magenta" }
 
 [tasks]
-border  = { fg = "#AE9FDB" }
-hovered = { fg = "#D9A0A0", bold = true }
+border  = { fg = "magenta" }
+hovered = { fg = "lightred", bold = true }
 
 [help]
-border  = { fg = "#AE9FDB" }
-chord   = { fg = "#86B8B4" }
-hovered = { fg = "#E4DDD6", bg = "#3D3936", bold = true }
+border  = { fg = "magenta" }
+chord   = { fg = "cyan" }
+hovered = { fg = "reset", bg = "black", bold = true }

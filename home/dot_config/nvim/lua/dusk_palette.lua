@@ -6,7 +6,7 @@ return {
   base03 = "#7C736D",
   base04 = "#A39A92",
   base05 = "#E4DDD6",
-  base06 = "#ECE7E2",
+  base06 = "#EBE4DE",
   base07 = "#F2ECE6",
   base08 = "#E08C8C",
   base09 = "#DC9F7E",

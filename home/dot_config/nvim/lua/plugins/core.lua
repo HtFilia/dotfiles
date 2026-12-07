@@ -10,10 +10,22 @@ return {
   {
     "LazyVim/LazyVim",
     opts = {
+      -- Dusk on a dark terminal, Alpenglow on a light one. Neovim sets
+      -- 'background' from the terminal and again when its theme changes, so
+      -- an open editor follows the desktop's day and night switch.
       colorscheme = function()
-        vim.o.background = "dark"
-        require("mini.base16").setup({ palette = require("dusk_palette"), use_cterm = true })
-        vim.g.colors_name = "dusk"
+        local function apply()
+          local name = vim.o.background == "light" and "alpenglow" or "dusk"
+          require("mini.base16").setup({ palette = require(name .. "_palette"), use_cterm = true })
+          vim.g.colors_name = name
+        end
+        apply()
+        vim.api.nvim_create_autocmd("OptionSet", {
+          pattern = "background",
+          callback = function()
+            vim.schedule(apply)
+          end,
+        })
       end,
     },
   },

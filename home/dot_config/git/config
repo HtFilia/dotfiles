@@ -19,20 +19,23 @@
     navigate = true
     line-numbers = true
     side-by-side = false
-    # Syntax colours from the terminal palette (Dusk); line backgrounds are
-    # Dusk's soft sage and rose.
+    # Syntax colours from the terminal palette; the line backgrounds (soft
+    # sage and rose) come from the include after this section.
     syntax-theme = "ansi"
-    plus-style = syntax "#2F3A32"
-    plus-emph-style = syntax "#3D5040"
-    minus-style = syntax "#45302E"
-    minus-emph-style = syntax "#5E3B39"
     features = decorations
 
+# delta's line backgrounds: Dusk's, then delta-theme when that file exists.
+# Whatever switches the desktop between Dusk and Alpenglow points it at
+# delta-dusk or delta-alpenglow.
+[include]
+    path = delta-dusk
+    path = delta-theme
+
 [delta "decorations"]
-    commit-decoration-style = "#AE9FDB box ul"
-    file-style = bold "#E4DDD6"
-    file-decoration-style = "#AE9FDB ul"
-    hunk-header-decoration-style = "#AE9FDB box"
+    commit-decoration-style = "magenta box ul"
+    file-style = bold
+    file-decoration-style = "magenta ul"
+    hunk-header-decoration-style = "magenta box"
 
 [merge]
     conflictstyle = zdiff3

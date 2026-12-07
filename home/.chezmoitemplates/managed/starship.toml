@@ -2,7 +2,7 @@
 # A compact two-line prompt in the Dusk palette, matching Kitty and tmux.
 add_newline = true
 command_timeout = 500
-format = "[┌─](bold #7C736D)$username$hostname$directory$git_branch$git_status$line_break[└─](bold #7C736D)$character"
+format = "[┌─](bold bright-black)$username$hostname$directory$git_branch$git_status$line_break[└─](bold bright-black)$character"
 {{- if eq $osid "fedora" }}
 right_format = "$jobs$status$python$nodejs$rust$golang$cmd_duration${custom.tmux}${custom.load}{{ if .gaming }}${custom.vram}{{ end }}"
 {{- else }}
@@ -12,29 +12,29 @@ right_format = "$python$nodejs$rust$golang$cmd_duration"
 [username]
 show_always = false
 format = "[$user]($style)@"
-style_user = "#C9C0B8"
+style_user = "white"
 
 [hostname]
 ssh_only = true
 format = "[$hostname]($style) "
-style = "#8FAFD3"
+style = "blue"
 
 [directory]
 format = "[ $path]($style)[$read_only]($read_only_style) "
-style = "bold #AE9FDB"
+style = "bold purple"
 read_only = " "
-read_only_style = "#D9B26F"
+read_only_style = "yellow"
 truncation_length = 3
 truncate_to_repo = true
 truncation_symbol = "…/"
 
 [git_branch]
 format = "[│ $branch]($style) "
-style = "#86B8B4"
+style = "cyan"
 
 [git_status]
 format = "([$all_status$ahead_behind]($style) )"
-style = "#D9B26F"
+style = "yellow"
 conflicted = "=${count}"
 ahead = "⇡${count}"
 behind = "⇣${count}"
@@ -48,40 +48,40 @@ deleted = "✘${count}"
 [cmd_duration]
 min_time = 2_000
 format = "[· $duration]($style) "
-style = "#C9C0B8"
+style = "white"
 
 [python]
 format = "[py $version]($style) "
-style = "#D9B26F"
+style = "yellow"
 
 [nodejs]
 format = "[node $version]($style) "
-style = "#8FB39A"
+style = "green"
 
 [rust]
 format = "[rs $version]($style) "
-style = "#E08C8C"
+style = "red"
 
 [golang]
 format = "[go $version]($style) "
-style = "#86B8B4"
+style = "cyan"
 
 [character]
-success_symbol = "[❯](bold #8FB39A)"
-error_symbol = "[✗](bold #E08C8C)"
-vimcmd_symbol = "[❮](bold #8FAFD3)"
+success_symbol = "[❯](bold green)"
+error_symbol = "[✗](bold red)"
+vimcmd_symbol = "[❮](bold blue)"
 {{- if eq $osid "fedora" }}
 
 [jobs]
 symbol = "\uf013 "
 format = "[$symbol$number]($style) "
-style = "#D9A0A0"
+style = "bright-red"
 
 [status]
 disabled = false
 format = "[$symbol$status]($style) "
 symbol = "\u2718 "
-style = "#E08C8C"
+style = "red"
 
 # Custom modules run through sh rather than STARSHIP_SHELL (zsh), which
 # starts more slowly.
@@ -90,14 +90,14 @@ when = 'test -n "$TMUX"'
 command = "tmux display-message -p '#S'"
 shell = ["sh"]
 format = "[\uebc8 $output]($style) "
-style = "#86B8B4"
+style = "cyan"
 
 [custom.load]
 when = true
 command = "cut -d' ' -f1 /proc/loadavg"
 shell = ["sh"]
 format = "[\uf4bc $output]($style) "
-style = "#7C736D"
+style = "bright-black"
 {{-   if .gaming }}
 
 [custom.vram]
@@ -105,6 +105,6 @@ when = true
 command = "~/.local/share/dotfiles/starship-vram"
 shell = ["sh"]
 format = "[\U000F08AE $output]($style) "
-style = "#8FB39A"
+style = "green"
 {{-   end }}
 {{- end }}

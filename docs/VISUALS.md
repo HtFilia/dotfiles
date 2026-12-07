@@ -4,19 +4,42 @@ Dusk is the palette of Kitty, tmux, Starship, fzf, zsh suggestions and Neovim
 (and, on Fedora, of yazi, navi, fastfetch and htop), and of the Plasma desktop
 on Linux workstations: lavender and dusk rose, with sage, amber, sky and teal,
 on a warm charcoal background, text at 11.9:1 against it. It is the night
-half of the Alpenglow & Dusk palette, whose day half (Alpenglow) colours the
-author's web apps; every text colour passes WCAG AA. There is no theme
-switcher: the desktop stays dark.
+half of the Alpenglow & Dusk palette; the day half, Alpenglow (blush stone,
+mauve-rose and lavender slate), is its light counterpart. Every text colour
+passes WCAG AA in both.
+
+## Day and night
+
+Both halves are installed, and Dusk is the default. Nothing here switches by
+the clock: the desktop's colour scheme decides, and the rest follows it.
+
+- Plasma: `Dusk.colors` and `Alpenglow.colors`; choose one in System Settings
+  or with `plasma-apply-colorscheme Alpenglow`.
+- Kitty reads the desktop's light or dark preference through
+  `dark-theme.auto.conf`, `light-theme.auto.conf` and
+  `no-preference-theme.auto.conf` (links to `dusk.conf` and `alpenglow.conf`)
+  and recolours its open windows at once.
+- tmux, Starship, fzf, yazi, fastfetch, bat and delta name the terminal's
+  sixteen colours instead of hex values, so they follow Kitty. In both themes
+  black is a sunken surface and bright white the strongest text.
+- Neovim loads `dusk_palette` or `alpenglow_palette` from its `background`
+  option, which it takes from the terminal and updates on a theme change.
+- delta's line backgrounds are not terminal colours: `~/.config/git/config`
+  includes `delta-dusk`, then `delta-theme` if it exists. A switcher links
+  `delta-theme` to `delta-alpenglow` by day.
+
+The Claude Code status line and a Kitty window connected over SSH keep their
+Dusk colours.
 
 The palette's source and its generator are kept outside this repository.
-Three files here are the generator's output, committed as they are, and
-should not be edited by hand:
-`home/dot_local/share/color-schemes/Dusk.colors` (Plasma),
-`home/dot_config/kitty/dusk.conf` (Kitty) and
-`home/dot_config/nvim/lua/dusk_palette.lua` (Neovim's base16 colours). tmux,
-Starship, yazi, fzf, zsh suggestions and fastfetch carry the same hex values
-in their own configuration files; `tests/repo.sh` refuses a hex colour there
-that is not in the generated files, apart from the diff and SSH tints it
+Eight files here are the generator's output, committed as they are, and
+should not be edited by hand, one per theme:
+`home/dot_local/share/color-schemes/{Dusk,Alpenglow}.colors` (Plasma),
+`home/dot_config/kitty/{dusk,alpenglow}.conf` (Kitty),
+`home/dot_config/nvim/lua/{dusk,alpenglow}_palette.lua` (Neovim's base16
+colours) and `home/dot_config/git/delta-{dusk,alpenglow}` (delta). The other
+tools name terminal colours; `tests/repo.sh` refuses a hex colour in their
+files that is not in the generated Dusk files, apart from the SSH tints it
 lists. bat and delta highlight syntax with the
 terminal's ANSI colours (their `ansi` theme), so they follow Dusk too. VS Code
 keeps Gruvbox Material.
