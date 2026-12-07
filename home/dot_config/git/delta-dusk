@@ -1,0 +1,6 @@
+# Generated from the Alpenglow & Dusk palette; do not edit.
+[delta]
+    plus-style = syntax "#2F3A32"
+    plus-emph-style = syntax "#3D5040"
+    minus-style = syntax "#45302E"
+    minus-emph-style = syntax "#5E3B39"

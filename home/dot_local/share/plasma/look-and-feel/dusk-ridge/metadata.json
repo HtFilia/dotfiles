@@ -1,0 +1,10 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Description": "Session splash in the Dusk Ridge boot scene",
+        "Id": "dusk-ridge",
+        "License": "MIT",
+        "Name": "Dusk Ridge"
+    },
+    "X-Plasma-APIVersion": "2"
+}

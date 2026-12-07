@@ -102,7 +102,7 @@ fi
 if _dotfiles_safe_source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh; then
   ZSH_AUTOSUGGEST_STRATEGY=(history completion)
   # A palette index, not a hex colour: zsh 5.9 does not redraw an accepted
-  # suggestion whose highlight is 24-bit. Dusk sets colour 8 to #7C736D.
+  # suggestion whose highlight is 24-bit. Colour 8 is the palette's bright black.
   ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=8"
 fi
 
@@ -118,7 +118,7 @@ if command -v zoxide &>/dev/null; then
 fi
 if command -v fzf &>/dev/null; then
   eval "$(fzf --zsh)"
-  export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --border=rounded --color=bg:#24211F,bg+:#3D3936,fg:#E4DDD6,fg+:#E4DDD6,hl:#AE9FDB,hl+:#D9B26F,info:#7C736D,prompt:#8FB39A,pointer:#AE9FDB,marker:#8FB39A,spinner:#AE9FDB,header:#86B8B4,border:#3D3936"
+  export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --border=rounded --color=16,bg:-1,bg+:black,fg:-1,fg+:bright-white,hl:magenta,hl+:yellow,info:bright-black,prompt:green,pointer:magenta,marker:green,spinner:magenta,header:cyan,border:bright-black"
   if command -v fd &>/dev/null; then
     export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
     export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
