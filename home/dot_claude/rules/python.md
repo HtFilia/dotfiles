@@ -12,8 +12,8 @@ paths:
 - Annotate every function signature and public API; let local variables be
   inferred. Type-check with Pyrefly (`uv add --dev pyrefly`,
   `uv run pyrefly check`, configured under `[tool.pyrefly]`), not mypy or
-  basedpyright. The editors run BasedPyright and Pylance; Pyrefly's result is
-  the one that counts.
+  basedpyright. An editor may show other diagnostics (Pylance in VS Code);
+  Pyrefly's result is the one that counts.
 - Data: Polars for new projects, with lazy queries, strict dtypes and all 16
   threads. Convert with `.to_pandas()` only at the edge where a library
   requires pandas.
