@@ -44,7 +44,8 @@ one numbered message for anything missing, with a recommended answer each.
    - Status: POC (no tests until the user validates it).
    - Stack: …
    - Commands: `just run`, `just check`, …
-   - Git: branch per change; push only when asked.
+   - Git: branch per change; merge after green CI, or after `just check`
+     where there is no CI.
 
    ## Decisions
 
